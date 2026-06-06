@@ -38,22 +38,108 @@ export default function BookingSection() {
   }
 
   return (
-    <section 
-      id="book" 
-      style={{ 
-        padding: 'clamp(4rem, 10vw, 8rem) clamp(1.5rem, 5vw, 4rem)', 
+    <section
+      id="book"
+      style={{
+        padding: 'clamp(4rem, 10vw, 8rem) clamp(1.5rem, 5vw, 4rem)',
         position: 'relative',
         background: '#071a00',
         color: '#fff',
-        overflowX: 'hidden'
+        overflowX: 'hidden',
       }}
     >
-      {/* Background Glow */}
+      {/* ── Top seamless blend from Hero ── */}
+      <div style={{
+        position: 'absolute',
+        top: 0, left: 0, right: 0,
+        height: 120,
+        background: 'linear-gradient(to bottom, #071a00, transparent)',
+        pointerEvents: 'none',
+        zIndex: 0,
+      }} />
+
+      {/* ── Same grid texture as Hero ── */}
       <div style={{
         position: 'absolute',
         inset: 0,
-        background: 'radial-gradient(ellipse 60% 50% at 30% 50%, rgba(45,90,61,0.12) 0%, transparent 80%)',
+        backgroundImage: `
+          linear-gradient(rgba(45,90,61,0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(45,90,61,0.07) 1px, transparent 1px)
+        `,
+        backgroundSize: 'clamp(40px, 8vw, 60px) clamp(40px, 8vw, 60px)',
         pointerEvents: 'none',
+        zIndex: 0,
+      }} />
+
+      {/* ── Primary radial glow — left (matches Hero right-side glow) ── */}
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        background: 'radial-gradient(ellipse 70% 55% at 15% 55%, rgba(45,90,61,0.22) 0%, transparent 70%)',
+        pointerEvents: 'none',
+        zIndex: 0,
+      }} />
+
+      {/* ── Secondary glow — right accent ── */}
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        background: 'radial-gradient(ellipse 50% 45% at 85% 30%, rgba(74,140,92,0.13) 0%, transparent 65%)',
+        pointerEvents: 'none',
+        zIndex: 0,
+      }} />
+
+      {/* ── Soft centre bloom ── */}
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        background: 'radial-gradient(ellipse 40% 35% at 50% 80%, rgba(123,196,122,0.07) 0%, transparent 70%)',
+        pointerEvents: 'none',
+        zIndex: 0,
+      }} />
+
+      {/* ── Decorative floating orb (top-right) ── */}
+      <motion.div
+        animate={{ y: [0, -18, 0], opacity: [0.55, 0.75, 0.55] }}
+        transition={{ repeat: Infinity, duration: 7, ease: 'easeInOut' }}
+        style={{
+          position: 'absolute',
+          top: '8%', right: '6%',
+          width: 'clamp(180px, 22vw, 280px)',
+          height: 'clamp(180px, 22vw, 280px)',
+          background: 'radial-gradient(circle, rgba(45,90,61,0.28) 0%, transparent 70%)',
+          borderRadius: '50%',
+          pointerEvents: 'none',
+          zIndex: 0,
+          filter: 'blur(2px)',
+        }}
+      />
+
+      {/* ── Decorative floating orb (bottom-left) ── */}
+      <motion.div
+        animate={{ y: [0, 14, 0], opacity: [0.4, 0.6, 0.4] }}
+        transition={{ repeat: Infinity, duration: 9, ease: 'easeInOut', delay: 1.5 }}
+        style={{
+          position: 'absolute',
+          bottom: '6%', left: '4%',
+          width: 'clamp(120px, 16vw, 200px)',
+          height: 'clamp(120px, 16vw, 200px)',
+          background: 'radial-gradient(circle, rgba(123,196,122,0.14) 0%, transparent 70%)',
+          borderRadius: '50%',
+          pointerEvents: 'none',
+          zIndex: 0,
+          filter: 'blur(1px)',
+        }}
+      />
+
+      {/* ── Bottom fade to next section ── */}
+      <div style={{
+        position: 'absolute',
+        bottom: 0, left: 0, right: 0,
+        height: 100,
+        background: 'linear-gradient(to top, rgba(7,26,0,0.6), transparent)',
+        pointerEvents: 'none',
+        zIndex: 0,
       }} />
 
       <motion.div
@@ -61,7 +147,7 @@ export default function BookingSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-50px' }}
         transition={{ duration: 0.7, ease: 'easeOut' }}
-        style={{ maxWidth: 1100, margin: '0 auto', position: 'relative', zIndex: 1 }}
+        style={{ maxWidth: 1100, margin: '0 auto', position: 'relative', zIndex: 2 }}
       >
         {/* Heading */}
         <div style={{ textAlign: 'center', marginBottom: 'clamp(3rem, 6vw, 4rem)' }}>
@@ -100,7 +186,7 @@ export default function BookingSection() {
             flex: '1 1 min(100%, 450px)',
             background: 'rgba(255,255,255,0.02)',
             border: '1px solid rgba(255,255,255,0.05)',
-            borderRadius: 24,
+            borderRadius: 32,
             padding: 'clamp(1.5rem, 4vw, 2.5rem)',
             backdropFilter: 'blur(10px)',
           }}>
@@ -118,10 +204,10 @@ export default function BookingSection() {
                     whileHover={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
                     whileTap={{ scale: 0.98, rotateX: -10 }}
                     style={{
-                      padding: '14px 16px',
+                      padding: '14px 18px',
                       background: 'rgba(255,255,255,0.05)',
                       border: `1px solid ${selectedRoute ? 'rgba(123,196,122,0.5)' : 'rgba(255,255,255,0.1)'}`,
-                      borderRadius: 14,
+                      borderRadius: 999,
                       color: selectedRoute ? '#e8f0e8' : 'rgba(232,240,232,0.4)',
                       fontSize: '1rem',
                       cursor: 'pointer',
@@ -152,7 +238,7 @@ export default function BookingSection() {
                           right: 0,
                           background: '#0a1a10',
                           border: '1px solid rgba(123,196,122,0.2)',
-                          borderRadius: 14,
+                          borderRadius: 24,
                           overflow: 'hidden',
                           boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
                           zIndex: 200,
@@ -171,7 +257,7 @@ export default function BookingSection() {
                             style={{
                               padding: '12px 14px',
                               cursor: 'pointer',
-                              borderRadius: 10,
+                              borderRadius: 999,
                               fontSize: '0.95rem',
                               color: selectedRoute === r ? '#7bc47a' : '#e8f0e8',
                               display: 'flex',
@@ -205,7 +291,7 @@ export default function BookingSection() {
                         onClick={() => setSelectedTime(t)}
                         style={{
                           padding: '10px 4px',
-                          borderRadius: 10,
+                          borderRadius: 999,
                           border: `1px solid ${selectedTime === t ? 'rgba(123,196,122,0.6)' : 'rgba(255,255,255,0.08)'}`,
                           background: selectedTime === t ? 'rgba(123,196,122,0.15)' : 'rgba(255,255,255,0.02)',
                           color: selectedTime === t ? '#7bc47a' : 'rgba(232,240,232,0.6)',
@@ -232,7 +318,7 @@ export default function BookingSection() {
                       <button
                         onClick={() => setPassengers(p => Math.max(1, p - 1))}
                         style={{
-                          width: 44, height: 44, borderRadius: 12,
+                          width: 44, height: 44, borderRadius: 999,
                           background: 'rgba(255,255,255,0.05)',
                           border: '1px solid rgba(255,255,255,0.1)',
                           color: '#e8f0e8', fontSize: '1.4rem', cursor: 'pointer',
@@ -245,7 +331,7 @@ export default function BookingSection() {
                       <button
                         onClick={() => setPassengers(p => Math.min(16, p + 1))}
                         style={{
-                          width: 44, height: 44, borderRadius: 12,
+                          width: 44, height: 44, borderRadius: 999,
                           background: 'rgba(123,196,122,0.1)',
                           border: '1px solid rgba(123,196,122,0.25)',
                           color: '#7bc47a', fontSize: '1.4rem', cursor: 'pointer',
@@ -278,7 +364,7 @@ export default function BookingSection() {
                       ? 'linear-gradient(135deg, #2d5a3d, #4a8c5c)'
                       : 'rgba(255,255,255,0.05)',
                     border: '1px solid rgba(123,196,122,0.3)',
-                    borderRadius: 14,
+                    borderRadius: 999,
                     color: selectedRoute && selectedTime ? '#fff' : 'rgba(232,240,232,0.3)',
                     fontSize: '1rem',
                     fontWeight: 600,
@@ -361,7 +447,7 @@ export default function BookingSection() {
                   display: 'flex', gap: '1.2rem', alignItems: 'flex-start',
                   background: 'rgba(255,255,255,0.02)',
                   border: '1px solid rgba(255,255,255,0.05)',
-                  borderRadius: 16,
+                  borderRadius: 28,
                   padding: 'clamp(1rem, 3vw, 1.2rem)',
                 }}
               >
